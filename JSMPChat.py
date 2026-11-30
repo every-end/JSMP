@@ -4,7 +4,7 @@ import random
 import os
 from discord.ext import commands
 
-# JSMP Bot version 0.65.0
+# JSMP Bot version 0.67.5
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -32,7 +32,7 @@ async def on_ready():
     # Bot status
     await bot.change_presence(
         status=discord.Status.online,
-        activity=discord.Game("!commandlist | JSMP Bot version 0.65.0")
+        activity=discord.Game("!commandlist | JSMP Bot version 0.67.5")
     )
 
     print(f"Bot is online: {bot.user}")
@@ -85,6 +85,31 @@ FACTIONS = [
         "color": discord.Color.red()
     }
 ]
+
+@bot.event
+async def on_message(message):
+    # Don't respond to other bots
+    if message.author.bot:
+        return
+
+    # Trigger commands
+    if message.content.lower() == "tung":
+        await message.channel.send("tung 😇")
+
+    elif message.content.lower() == "hi":
+        await message.channel.send("bye")
+
+    elif message.content.lower() == "hello":
+        await message.channel.send("bye")
+
+    elif message.content.lower() == "67":
+        await message.channel.send("61 better")
+
+    elif message.content.lower() == "every end":
+        await message.channel.send("<@1030565068716392558> look someone said your name!")
+
+    # Keep regular commands working ()
+    await bot.process_commands(message)
 
 # Minecraft server information
 SERVER_IP = "jupismp.mcsh.gg"
