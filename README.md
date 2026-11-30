@@ -1,6 +1,14 @@
-# JSMPChat - Discord Bot
+# JSMP - Discord Bot
 
-A Python-based Discord bot designed for Jupiterian Community, with minecraft smp related commands and fun stuff like !nuke.
+A Python-based Discord bot designed for Jupiterian Community.
+
+## Commands
+
+- !serverip
+- !factions
+- !faction
+- !ping
+and more!
 
 ## Requirements
 
